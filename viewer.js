@@ -4,7 +4,7 @@
   const data = id ? (await chrome.storage.session.get(id))[id] : null;
 
   if (!data) {
-    out.innerHTML = '<div class="page"><p>Não encontrei o XML desta nota (a sessão do navegador foi reiniciada). Abra o XML de novo pelo Omie.</p></div>';
+    showMessage(out, 'Não encontrei o XML desta nota (a sessão do navegador foi reiniciada). Abra o XML de novo pelo Omie.');
     return;
   }
 
@@ -12,11 +12,12 @@
   try {
     result = renderNFSe(data.xml);
   } catch (e) {
-    out.innerHTML = '<div class="page"><p>Não consegui ler o XML: ' + String(e.message).replace(/</g, '&lt;') + '</p></div>';
+    showMessage(out, 'Não consegui ler o XML: ' + e.message);
     return;
   }
 
-  out.innerHTML = result.html;
+  mountDanfse(out, result.html);
+  window.addEventListener('resize', () => fitDanfse(out));
   // O título vira o nome sugerido do arquivo também ao imprimir.
   document.title = result.title;
 
@@ -24,8 +25,10 @@
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name;
+    document.body.append(a);
     a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
   };
 
   document.getElementById('btnPdf').onclick = async () => {

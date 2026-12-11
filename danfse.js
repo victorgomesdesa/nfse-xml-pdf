@@ -309,5 +309,47 @@
     return renderGeneric(doc);
   }
 
+  // Coloca o HTML do DANFSe na página sem innerHTML: o texto já vem escapado em esc(),
+  // e o DOMParser monta os nós num documento inerte (scripts não rodam).
+  function mountDanfse(container, html) {
+    const parsed = new DOMParser().parseFromString(`<!DOCTYPE html><body>${html}</body>`, 'text/html');
+    container.replaceChildren(...parsed.body.childNodes);
+    fitDanfse(container);
+  }
+
+  // Mensagem simples (erro/aviso) no lugar do DANFSe.
+  function showMessage(container, text) {
+    const page = document.createElement('div');
+    page.className = 'page';
+    const p = document.createElement('p');
+    p.textContent = text;
+    page.append(p);
+    container.replaceChildren(page);
+  }
+
+  // Em tela estreita (celular), reduz a folha A4 para caber na largura, sem mudar o layout
+  // interno (o gerador de PDF desfaz essa escala).
+  function fitDanfse(container) {
+    const page = container.querySelector('.page');
+    if (!page) return;
+    page.style.transform = '';
+    container.style.height = '';
+    const avail = document.documentElement.clientWidth - 16;
+    const s = Math.min(1, avail / page.offsetWidth);
+    if (s < 1) {
+      page.style.transform = `scale(${s})`;
+      page.style.transformOrigin = 'top left';
+      page.style.margin = '8px';
+      container.style.height = page.offsetHeight * s + 16 + 'px';
+      container.style.overflow = 'hidden';
+    } else {
+      page.style.margin = '';
+      container.style.overflow = '';
+    }
+  }
+
   global.renderNFSe = renderNFSe;
+  global.mountDanfse = mountDanfse;
+  global.fitDanfse = fitDanfse;
+  global.showMessage = showMessage;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><body style="background:#ddd">
+<img id="src" src="../icons/icon.svg" width="128" height="128">
+<div id="out"></div>
+<script>
+// Gera os PNGs do ícone (16/32/48/128 e 300 para a loja do Edge).
+window.renderIcons = async () => {
+  const img = document.getElementById('src'); await img.decode();
+  const res = {};
+  for (const s of [16, 32, 48, 128, 300]) {
+    const c = document.createElement('canvas'); c.width = c.height = s;
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    g.drawImage(img, 0, 0, s, s);
+    res[s] = c.toDataURL('image/png');
+    const i = new Image(); i.src = res[s]; i.style.margin = '6px'; document.getElementById('out').append(i);
+  }
+  return res;
+};
+</script></body></html>

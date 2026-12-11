@@ -37,6 +37,8 @@
   // ---------- coleta do que está na tela ----------
   function collect(pageEl) {
     const pr = pageEl.getBoundingClientRect();
+    // No celular a página aparece reduzida (transform: scale); u volta tudo para o tamanho real.
+    const u = pageEl.offsetWidth / pr.width || 1;
     const blocks = [...pageEl.children].filter((b) => getComputedStyle(b).position !== 'absolute');
     const blockOf = (node) => {
       let e = node.nodeType === 1 ? node : node.parentElement;
@@ -52,7 +54,7 @@
       if (hidden(cs)) continue;
       const r = e.getBoundingClientRect();
       if (!r.width || !r.height) continue;
-      const x = r.left - pr.left, y = r.top - pr.top, w = r.width, h = r.height, b = blockOf(e);
+      const x = (r.left - pr.left) * u, y = (r.top - pr.top) * u, w = r.width * u, h = r.height * u, b = blockOf(e);
 
       const bg = color(cs.backgroundColor);
       if (bg) rects.push({ x, y, w, h, c: bg, b });
@@ -88,7 +90,7 @@
         if (!line) return;
         let str = line.s.replace(/\s+$/, '');
         if (upper) str = str.toUpperCase();
-        if (str) texts.push({ x: line.x - pr.left, y: line.top - pr.top + ASCENT * fs, fs, bold, c, s: str, b });
+        if (str) texts.push({ x: (line.x - pr.left) * u, y: (line.top - pr.top) * u + ASCENT * fs, fs, bold, c, s: str, b });
         line = null;
       };
       for (let i = 0; i < s.length; i++) {
@@ -108,10 +110,10 @@
 
     const geom = blocks.map((bl) => {
       const r = bl.getBoundingClientRect();
-      return { top: r.top - pr.top, bottom: r.bottom - pr.top };
+      return { top: (r.top - pr.top) * u, bottom: (r.bottom - pr.top) * u };
     });
     const watermark = pageEl.querySelector('.watermark')?.textContent.trim() || '';
-    return { rects, texts, geom, width: pr.width, watermark };
+    return { rects, texts, geom, width: pageEl.offsetWidth, watermark };
   }
 
   // Se passar pouco de uma A4, reduz a escala para caber numa folha; senão, pagina:

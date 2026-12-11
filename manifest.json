@@ -1,17 +1,34 @@
 {
   "manifest_version": 3,
-  "name": "NFS-e XML para PDF (Omie)",
+  "name": "NFS-e para PDF – compatível com Omie",
   "version": "1.0.0",
-  "description": "Ao abrir o XML de uma NFS-e no Omie, gera o DANFSe pronto para salvar em PDF.",
-  "permissions": ["storage"],
+  "description": "Abre o XML da NFS-e (padrão Nacional) como DANFSe e baixa o PDF com um clique. Compatível com o Omie.",
+  "author": "41 Contábil",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
   "background": {
     "service_worker": "background.js",
-    "scripts": ["background.js"]
+    "scripts": [
+      "background.js"
+    ]
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "nfse-xml-pdf@exemplo.com",
-      "strict_min_version": "121.0"
+      "id": "nfse-xml-pdf@41contabil.com.br",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   },
   "content_scripts": [
@@ -20,7 +37,9 @@
         "https://app.omie.com.br/resources/temp/*",
         "file:///*"
       ],
-      "js": ["content.js"],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ]
