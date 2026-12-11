@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "NFS-e XML para PDF (Omie)",
+  "version": "1.0.0",
+  "description": "Ao abrir o XML de uma NFS-e no Omie, gera o DANFSe pronto para salvar em PDF.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "nfse-xml-pdf@exemplo.com",
+      "strict_min_version": "121.0"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.omie.com.br/resources/temp/*",
+        "file:///*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
