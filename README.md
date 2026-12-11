@@ -5,6 +5,9 @@ Extensão do Chrome/Edge que, ao abrir o XML de uma NFS-e pelo botão **Exibir X
 com um botão **Baixar PDF**. O arquivo sai como `NFSe_<número>_<tomador>.pdf`.
 
 ## Instalar
+**Firefox (mais fácil):** abra no Firefox o link https://github.com/victorgomesdesa/nfse-xml-pdf/releases/latest/download/nfse-xml-pdf.xpi e clique em **Adicionar**.
+
+**Chrome / Edge (modo desenvolvedor):**
 1. Abra `chrome://extensions` (ou `edge://extensions`) e ligue o **Modo do desenvolvedor**.
 2. **Carregar sem compactação** → escolha a pasta da extensão.
 3. Opcional: em "Detalhes", ligue **Permitir acesso a URLs de arquivo** para converter XMLs salvos no computador.
